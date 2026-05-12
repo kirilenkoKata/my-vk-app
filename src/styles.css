@@ -1,0 +1,926 @@
+/* src/styles.css */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Глобальное применение шрифта */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  font-family: "Cormorant Unicase", serif;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Убираем фон с .app - теперь каждая страница имеет свой фон */
+.app {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Общие стили для всех страниц */
+.home-container,
+.all-notes-page,
+.create-note-page,
+.favorites-page,
+.edit-note-page {
+  min-height: 100vh;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Фон для главной страницы */
+.home-container {
+  background-image: url("/mainPNG.png");
+      background-color: rgb(255 255 255 / 51%);
+    background-blend-mode: hard-light;
+}
+
+/* Фон для страницы всех заметок (заглушка) */
+.all-notes-page {
+  background-image: url("/allNotes.jpg"); /* Замените на свой путь */
+    background-color: rgb(255 255 255 / 51%);
+    background-blend-mode: hard-light;
+}
+
+/* Фон для страницы создания заметки (заглушка) */
+.create-note-page {
+     background-image: url(/create.jpg);
+    background-color: rgb(255 255 255 / 51%);
+    background-blend-mode: hard-light;
+}
+
+/* Фон для страницы избранного (заглушка) */
+.favorites-page {
+  background-image: url("/favorites.jpg"); /* Замените на свой путь */
+    background-color: rgb(255 255 255 / 51%);
+    background-blend-mode: hard-light;
+}
+
+/* Фон для страницы редактирования (заглушка) */
+.edit-note-page {
+  background-image: url(/create.jpg); /* Замените на свой путь */
+  /* background-color: #1f1a1a;  */
+}
+
+.center-content {
+  text-align: right;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ===== ГЛАВНАЯ СТРАНИЦА ===== */
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Главный заголовок ДНЕВНИК */
+.main-title {
+  font-family: "Cormorant Unicase", serif;
+  font-weight: 300;
+  font-size: 41px;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-align: right;
+}
+
+/* Подзаголовок ВОСПОМИНАНИЙ */
+.sub-title {
+  font-family: "Cormorant Unicase", serif;
+  font-weight: 300;
+  font-size: 35px;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-align: right;
+}
+
+/* Кнопка "Открыть" */
+.open-button {
+  background: #523f38;
+  border: 2px solid rgb(193 127 127);
+  color: white;
+  font-family: "Cormorant Unicase", serif;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  padding: 12px 48px;
+  margin-top: 70px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  border-radius: 10px;
+  min-width: 200px;
+  display: inline-block;
+  text-align: center;
+  height: 65px;
+}
+
+.open-button:hover {
+  background: rgba(86, 50, 50, 0.642);
+  border-color: white;
+  transform: scale(1.02);
+  letter-spacing: 6px;
+}
+
+/* ===== НИЖНЕЕ МЕНЮ (FOOTER) ===== */
+.bottom-navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgb(55 43 38);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 100;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-family: "Cormorant Unicase", serif;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: white;
+  transition: all 0.9s ease;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  font-family: "Cormorant Unicase", serif;
+  padding: 8px;
+  width: 67px;
+}
+
+.nav-item:hover {
+  color: #d39801;
+}
+
+.nav-item.active {
+  color: #d39801;
+}
+
+
+/* ===== СТРАНИЦА СОЗДАНИЯ ЗАМЕТКИ ===== */
+
+/* Стили для textarea (основной текст) */
+textarea.vkuiUnstyledTextField__host.vkuiTextarea__el.vkuiText__host.vkuiText__densityNone.vkuiTypography__host.vkuiRootComponent__host {
+    background: #ff000000;
+    border: none;
+    width: 100%;
+    color: white;
+    font-size: 15px;
+}
+
+/* Убираем обводку и тени при фокусе */
+textarea.vkuiUnstyledTextField__host.vkuiTextarea__el.vkuiText__host.vkuiText__densityNone.vkuiTypography__host.vkuiRootComponent__host:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* Если появляется слайдер (например, у родителя или псевдоэлемента) */
+textarea.vkuiUnstyledTextField__host.vkuiTextarea__el.vkuiText__host.vkuiText__densityNone.vkuiTypography__host.vkuiRootComponent__host:focus-visible {
+    outline: none;
+}
+
+/* Дополнительно убираем слайдер, если это ползунок (range) */
+textarea.vkuiUnstyledTextField__host.vkuiTextarea__el.vkuiText__host.vkuiText__densityNone.vkuiTypography__host.vkuiRootComponent__host::-webkit-slider-thumb {
+    display: none;
+}
+
+textarea.vkuiUnstyledTextField__host.vkuiTextarea__el.vkuiText__host.vkuiText__densityNone.vkuiTypography__host.vkuiRootComponent__host {
+    background: #ff000000;
+    border: none;
+    width: 100%;
+    color: white;
+    /* Скрываем слайдер (полосу прокрутки) */
+    overflow: hidden;
+    resize: none; /* убирает возможность изменять размер и родной слайдер */
+}
+
+/* Для Webkit браузеров (Chrome, Safari, Edge) */
+textarea.vkuiUnstyledTextField__host.vkuiTextarea__el.vkuiText__host.vkuiText__densityNone.vkuiTypography__host.vkuiRootComponent__host::-webkit-scrollbar {
+    display: none;
+}
+
+/* Для Firefox */
+textarea.vkuiUnstyledTextField__host.vkuiTextarea__el.vkuiText__host.vkuiText__densityNone.vkuiTypography__host.vkuiRootComponent__host {
+    scrollbar-width: none;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.create-note-content {
+    flex: 1;
+    padding: 24px 20px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Обертка для заголовка с счетчиком */
+.title-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Полностью сбрасываем все обертки VKUI для поля ввода */
+.title-input-wrapper .vkuiInput,
+.title-input-wrapper .vkuiInput__host,
+.title-input-wrapper .vkuiInput__field {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+}
+
+/* Стили для самого поля ввода заголовка */
+.title-input-wrapper input.vkuiInput__el,
+.title-input-wrapper .vkuiInput__el,
+.story-title {
+    background: rgb(40 33 27 / 97%) !important;
+    border: 2px solid rgb(255 255 255 / 36%) !important;
+    border-radius: 16px !important;
+    color: white !important;
+    font-family: "Cormorant Unicase", serif !important;
+    font-size: 18px !important;
+    padding: 20px !important;
+    width: 100% !important;
+    line-height: 1.6 !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    outline: none !important;
+}
+
+
+
+/* Стили для поля основного текста */
+.story-textarea,
+.story-textarea.vkuiTextarea__el {
+    background: rgb(40 33 27 / 97%) !important;
+    border: 2px solid rgb(255 255 255 / 36%) !important;
+    border-radius: 16px !important;
+    color: white !important;
+    font-family: "Cormorant Unicase", serif !important;
+    font-size: 18px !important;
+    padding: 20px !important;
+    width: 100% !important;
+    line-height: 1.6 !important;
+    min-height: 300px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+/* Placeholder для заголовка */
+.title-input-wrapper input.vkuiInput__el::placeholder,
+.story-title::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-family: "Cormorant Unicase", serif !important;
+    font-size: 18px !important;
+}
+
+/* Placeholder для основного текста */
+.story-textarea::placeholder,
+.story-textarea.vkuiTextarea__el::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-family: "Cormorant Unicase", serif !important;
+    font-size: 18px !important;
+}
+
+
+/* Счетчик символов */
+.title-counter {
+    position: absolute;
+    bottom: 12px;
+    right: 20px;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: "Cormorant Unicase", serif;
+    font-size: 14px;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2px 8px;
+    border-radius: 12px;
+    z-index: 2;
+}
+
+.save-button {
+    background: #1d1310 !important;
+    border: 2px solid rgb(193 127 127) !important;
+    color: white !important;
+    font-family: "Cormorant Unicase", serif !important;
+    font-size: 24px !important;
+    font-weight: 500 !important;
+    letter-spacing: 4px !important;
+    padding: 14px !important;
+    border-radius: 10px !important;
+    min-height: 65px;
+    transition: all 0.3s ease !important;
+    margin-bottom: 50px;
+}
+
+.save-button:not(:disabled):hover {
+    background: rgba(86, 50, 50, 0.9) !important;
+    border-color: white !important;
+    letter-spacing: 6px !important;
+}
+
+.save-button:disabled {
+    cursor: not-allowed;
+}
+
+/* ===== СТРАНИЦА ВСЕХ ЗАМЕТОК ===== */
+.all-notes-content {
+    flex: 1;
+    padding: 20px !important;
+}
+
+.empty-notes {
+    text-align: center;
+    margin-top: 80px;
+}
+
+.notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 80px; /* Отступ для футера */
+}
+
+.note-card {
+       background: rgb(42 34 28);
+    border: 1px solid rgb(255 255 255 / 33%);
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.note-card:hover {
+      background: rgb(32 26 21 / 87%);
+    transform: translateX(5px);
+}
+
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.note-date {
+    color: #d39801;
+    font-size: 12px;
+    font-family: "Cormorant Unicase", serif;
+    letter-spacing: 1px;
+}
+
+.favorite-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.favorite-button:hover {
+    transform: scale(1.1);
+}
+
+.note-title {
+    color: white;
+    font-size: 18px;
+    font-family: "Cormorant Unicase", serif;
+    font-weight: 600;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.note-text-preview {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    font-family: "Cormorant Unicase", serif;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* ===== СТРАНИЦА РЕДАКТИРОВАНИЯ ===== */
+.edit-note-content {
+  flex: 1;
+  padding: 24px 20px !important;
+  margin-bottom: 80px;
+}
+
+.note-detail-date {
+    color: #d39801;
+    font-size: 16px;
+    font-family: "Cormorant Unicase", serif;
+    margin-bottom: 24px;
+    text-align: center;
+    letter-spacing: 1px;
+    font-weight: 900;
+}
+
+.note-detail-text {
+    color: white;
+    font-size: 18px;
+    font-family: "Cormorant Unicase", serif;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: rgb(39 32 26 / 95%);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    border: 1px solid #6d5050;
+}
+
+
+.detail-action-button {
+padding: 12px 24px;
+    font-family: "Cormorant Unicase", serif;
+    font-size: 18px;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 5px;
+    transition: all 0.3s ease;
+    background: rgb(29 19 16);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.detail-action-button.edit:hover {
+  background: #2d1403;
+  color: white;
+  transform: scale(1.05);
+}
+
+.detail-action-button.delete:hover {
+  background: #2a0404;
+  color: white;
+  transform: scale(1.05);
+}
+
+.delete-button,
+.cancel-button {
+  font-family: "Cormorant Unicase", serif !important;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  letter-spacing: 2px !important;
+  padding: 12px !important;
+  border-radius: 10px !important;
+  min-height: 55px;
+}
+
+.delete-button {
+  background: rgba(139, 0, 0, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+}
+
+.cancel-button {
+  background: rgba(128, 128, 128, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+}
+
+.note-labels {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.label-text {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  letter-spacing: 3px;
+  font-family: "Cormorant Unicase", serif;
+}
+
+.label-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 10px 0;
+}
+
+/* заголовок */
+
+/* Стили для заголовка заметки в карточке */
+.note-title {
+  font-family: "Cormorant Unicase", serif;
+    font-size: 25px;
+  font-weight: 600;
+  color: #d39801;
+  margin-bottom: 12px;
+  line-height: 1.3;
+  letter-spacing: 1px;
+  border-left: 3px solid #d39801;
+  padding-left: 12px;
+}
+
+/* Стиль для заголовка на странице просмотра */
+
+.note-detail-title {
+  font-family: "Cormorant Unicase", serif;
+    font-size: 35px;
+  font-weight: 600;
+  color: #d39801;
+  margin-bottom: 16px;
+  text-align: center;
+  letter-spacing: 2px;
+  border-bottom: 2px solid rgba(211, 152, 1, 0.3);
+  padding-bottom: 12px;
+}
+
+.story-title {
+  background: rgb(40 33 27 / 86%) !important;
+  border: 2px solid rgb(255 255 255 / 36%) !important;
+  border-radius: 16px !important;
+  color: white !important;
+  font-family: "Cormorant Unicase", serif !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  padding: 16px 20px !important;
+  height: auto !important;
+}
+
+.story-title::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-family: "Cormorant Unicase", serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.story-title:focus {
+  border-color: #d39801 !important;
+  outline: none;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+
+
+
+
+
+/* пупупуп */
+/* ===== СТРАНИЦА РЕДАКТИРОВАНИЯ ЗАМЕТКИ ===== */
+
+/* Основной контент */
+.edit-note-content {
+    flex: 1;
+    padding: 24px 20px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* ===== РЕЖИМ ПРОСМОТРА ===== */
+/* Заголовок заметки */
+.note-detail-title {
+    color: #d39801;
+    font-size: 28px;
+    font-family: "Cormorant Unicase", serif;
+    text-align: center;
+    letter-spacing: 2px;
+    font-weight: 700;
+    word-break: break-word;
+    margin-bottom: 12px;
+}
+
+/* Дата заметки */
+.note-detail-date {
+    color: #d39801;
+    font-size: 16px;
+    font-family: "Cormorant Unicase", serif;
+    text-align: center;
+    letter-spacing: 1px;
+    font-weight: 900;
+    margin-bottom: 24px;
+}
+
+/* Кнопки действий в режиме просмотра */
+.note-detail-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+.detail-action-button {
+        width: 130px;
+    padding: 14px 24px;
+    font-family: "Cormorant Unicase", serif;
+    font-size: 18px;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #1d1310;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.detail-action-button.edit:hover {
+    background: rgba(33, 10, 10, 0.637);
+    border-color: white;
+    transform: scale(1.02);
+}
+
+.detail-action-button.delete:hover {
+    background: rgba(36, 5, 5, 0.442);
+    border-color: white;
+    transform: scale(1.02);
+}
+
+/* Текст заметки */
+.note-detail-text {
+    color: white;
+    font-size: 18px;
+    font-family: "Cormorant Unicase", serif;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: rgb(40 33 27 / 97%);
+    padding: 20px;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.36);
+}
+
+/* ===== РЕЖИМ РЕДАКТИРОВАНИЯ ===== */
+/* Метка РЕДАКТИРОВАНИЕ */
+.note-labels {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.label-text {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-family: "Cormorant Unicase", serif;
+}
+
+.label-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 10px 0 20px 0;
+}
+
+/* Поле заголовка */
+.edit-note-content .story-title {
+    background: rgb(40 33 27 / 97%) !important;
+    border: 2px solid rgb(255 255 255 / 36%) !important;
+    border-radius: 16px !important;
+    color: white !important;
+    font-family: "Cormorant Unicase", serif !important;
+    font-size: 18px !important;
+    padding: 20px !important;
+    width: 100% !important;
+    line-height: 1.6 !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    outline: none !important;
+}
+
+.edit-note-content .story-title::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-family: "Cormorant Unicase", serif !important;
+    font-size: 18px !important;
+}
+
+/* Поле текста */
+.edit-note-content .story-textarea,
+.edit-note-content .story-textarea.vkuiTextarea__el {
+    background: rgb(40 33 27 / 97%) !important;
+    border: 2px solid rgb(255 255 255 / 36%) !important;
+    border-radius: 16px !important;
+    color: white !important;
+    font-family: "Cormorant Unicase", serif !important;
+    font-size: 18px !important;
+    padding: 20px !important;
+    width: 100% !important;
+    line-height: 1.6 !important;
+    min-height: 300px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.edit-note-content .story-textarea::placeholder,
+.edit-note-content .story-textarea.vkuiTextarea__el::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-family: "Cormorant Unicase", serif !important;
+    font-size: 18px !important;
+}
+
+/* Скрываем скроллбар для textarea */
+.edit-note-content .story-textarea::-webkit-scrollbar {
+    display: none;
+}
+
+.edit-note-content .story-textarea {
+    scrollbar-width: none;
+}
+
+/* Контейнер для кнопок в режиме редактирования */
+.edit-actions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+/* Кнопка СОХРАНИТЬ */
+.edit-note-content .save-button {
+    background: #1d1310 !important;
+    border: 2px solid rgb(193 127 127) !important;
+    color: white !important;
+    font-family: "Cormorant Unicase", serif !important;
+    font-size: 24px !important;
+    font-weight: 500 !important;
+    letter-spacing: 4px !important;
+    padding: 14px !important;
+    border-radius: 10px !important;
+    min-height: 65px;
+    transition: all 0.3s ease !important;
+    width: 100%;
+}
+
+.edit-note-content .save-button:not(:disabled):hover {
+    background: rgba(86, 50, 50, 0.9) !important;
+    border-color: white !important;
+    letter-spacing: 6px !important;
+}
+
+.edit-note-content .save-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Кнопка УДАЛИТЬ НАВСЕГДА */
+.edit-note-content .delete-button {
+    font-family: "Cormorant Unicase", serif !important;
+    font-size: 20px !important;
+    font-weight: 500 !important;
+    letter-spacing: 2px !important;
+    padding: 14px !important;
+    border-radius: 10px !important;
+    min-height: 55px;
+    background: rgba(139, 0, 0, 0.8) !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    width: 100%;
+}
+
+.edit-note-content .delete-button:hover {
+    background: rgba(180, 0, 0, 0.9) !important;
+    transform: scale(1.02);
+}
+
+/* Кнопка ОТМЕНА */
+.edit-note-content .cancel-button {
+    font-family: "Cormorant Unicase", serif !important;
+    font-size: 20px !important;
+    font-weight: 500 !important;
+    letter-spacing: 2px !important;
+    padding: 14px !important;
+    border-radius: 10px !important;
+    min-height: 55px;
+    background: rgba(128, 128, 128, 0.8) !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    width: 100%;
+}
+
+.edit-note-content .cancel-button:hover {
+    background: rgba(100, 100, 100, 0.9) !important;
+    transform: scale(1.02);
+}
+
+/* ===== ХЕДЕР (общий для всех страниц) ===== */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Адаптив для мобильных устройств */
+@media (max-width: 768px) {
+    .edit-note-content {
+        padding: 16px !important;
+        gap: 24px;
+    }
+    
+    .note-detail-title {
+        font-size: 24px;
+    }
+    
+    .note-detail-text {
+        font-size: 16px;
+        padding: 16px;
+    }
+    
+    .edit-note-content .save-button {
+        font-size: 20px !important;
+        min-height: 55px;
+    }
+    
+    .edit-note-content .delete-button,
+    .edit-note-content .cancel-button {
+        font-size: 18px !important;
+        padding: 12px !important;
+    }
+    
+    .detail-action-button {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+}
+
+input.vkuiUnstyledTextField__host.vkuiInput__el.vkuiText__host.vkuiText__densityNone.vkuiTypography__host.vkuiRootComponent__host {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: white;
+    width: 100%;
+}
+
+/* Для состояния active */
+input.vkuiUnstyledTextField__host.vkuiInput__el.vkuiText__host.vkuiText__densityNone.vkuiTypography__host.vkuiRootComponent__host:active {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: white;
+    width: 100%;
+    outline: none;
+}
+
+/* Для состояния focus */
+input.vkuiUnstyledTextField__host.vkuiInput__el.vkuiText__host.vkuiText__densityNone.vkuiTypography__host.vkuiRootComponent__host:focus {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: white;
+    width: 100%;
+    outline: none;
+}
+
+/* Для состояния focus-visible */
+input.vkuiUnstyledTextField__host.vkuiInput__el.vkuiText__host.vkuiText__densityNone.vkuiTypography__host.vkuiRootComponent__host:focus-visible {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: white;
+    width: 100%;
+    outline: none;
+}
+
+/* Для состояния hover */
+input.vkuiUnstyledTextField__host.vkuiInput__el.vkuiText__host.vkuiText__densityNone.vkuiTypography__host.vkuiRootComponent__host:hover {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: white;
+    width: 100%;
+}
+
